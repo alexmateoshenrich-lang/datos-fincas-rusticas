@@ -1,5 +1,5 @@
-# Diagnostico 2026-11-30 15:57 UTC
-Duracion: 317 s
+# Diagnostico 2026-12-07 15:56 UTC
+Duracion: 318 s
 
 ## Contadores
 - boe_sumarios_leidos: 12
@@ -7,15 +7,15 @@ Duracion: 317 s
 - errores_Catastro-coord: 5
 - omitido_Catastro-coord: 115
 - rc_consultadas: 120
-- rc_omitidos_por_limite: 15
+- rc_omitidos_por_limite: 325
 
 ## Errores por servicio (hasta 6 ejemplos)
 ### Catastro-coord
-- https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCoordenadas.asmx/Consulta_RCCOOR {'SRS': 'EPSG:4326', 'RC': '46079A01600506'} -> HTTP 500
-- https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCoordenadas.asmx/Consulta_RCCOOR {'SRS': 'EPSG:4326', 'RC': '46215A13900213'} -> HTTP 500
-- https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCoordenadas.asmx/Consulta_RCCOOR {'SRS': 'EPSG:4326', 'RC': '46082A00100158'} -> HTTP 500
-- https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCoordenadas.asmx/Consulta_RCCOOR {'SRS': 'EPSG:4326', 'RC': '41007A00200195'} -> HTTP 500
-- https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCoordenadas.asmx/Consulta_RCCOOR {'SRS': 'EPSG:4326', 'RC': '25240A00400215'} -> HTTP 500
+- https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCoordenadas.asmx/Consulta_RCCOOR {'SRS': 'EPSG:4326', 'RC': '23082A00500630'} -> HTTP 500
+- https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCoordenadas.asmx/Consulta_RCCOOR {'SRS': 'EPSG:4326', 'RC': '50054A01000291'} -> HTTP 500
+- https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCoordenadas.asmx/Consulta_RCCOOR {'SRS': 'EPSG:4326', 'RC': '50054A01000292'} -> HTTP 500
+- https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCoordenadas.asmx/Consulta_RCCOOR {'SRS': 'EPSG:4326', 'RC': '50054A00200547'} -> HTTP 500
+- https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCoordenadas.asmx/Consulta_RCCOOR {'SRS': 'EPSG:4326', 'RC': '50054A00200275'} -> HTTP 500
 
 ## Capas WMS detectadas (primeras 25)
 {
@@ -27,6 +27,6 @@ Duracion: 317 s
 }
 
 ## Registro
-Anuncios BOE candidatos por titulo: 214
-Anuncios con fincas: 12 · RC a consultar: 120
+Anuncios BOE candidatos por titulo: 182
+Anuncios con fincas: 10 · RC a consultar: 120
 Terminado.
