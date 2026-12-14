@@ -1,12 +1,12 @@
-# Datos recogidos el 2026-12-07 15:56 UTC
-Anuncios BOE con fincas: 10 · parcelas consultadas: 120
+# Datos recogidos el 2026-12-14 21:23 UTC
+Anuncios BOE con fincas: 6 · parcelas consultadas: 120
 Fuentes: API BOE (ultimos 14 dias) + Catastro (datos no protegidos) + WMS ocupacion del suelo.
 Estado de los servicios (errores = fallos de red/servidor durante esta ejecucion):
 - BOE-API: 0 errores · OK
 - BOE-texto: 0 errores · OK
 - BOE-pdf: 0 errores · OK
-- Catastro-DNPRC: 0 errores · OK
-- Catastro-coord: 5 errores · ejemplo: https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCoordenadas.asmx/Consulta_RCCOOR {'SRS': 'EPSG:4326', 'RC': '23082A00500630'} -> HTTP 500
+- Catastro-DNPRC: 3 errores · ejemplo: https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCallejero.asmx/Consulta_DNPRC {'Provincia': '', 'Municipio': '', 'RC': '25178A00300180'} -> ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))
+- Catastro-coord: 5 errores · ejemplo: http://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCoordenadas.asmx/Consulta_RCCOOR {'SRS': 'EPSG:4326', 'RC': '25178A00300180'} -> HTTP 500
 - Catastro-INSPIRE: 0 errores · OK
 - WMS-capacidades: 0 errores · OK
 - WMS-info: 0 errores · OK
@@ -14,177 +14,151 @@ Estado de los servicios (errores = fallos de red/servidor durante esta ejecucion
 Importante: 'clase_catastro' sale del cultivo catastral por superficie (monte si >=60% monte/arbolado/matorral).
 La ocupacion del suelo (WMS) es una segunda fuente: compararla con el cultivo catastral para el semaforo.
 
-## BOE-B-2026-39968 · 2026-12-03 · Anuncio de la Confederación Hidrográfica del Guadalquivir por el que se somete a información pública la solicitud de aprovechamiento de pastos en el Dominio Público Hidráulico del Embalse de Siles, en ambas márgenes (parte de la parcela 23082A005006300000ZS), término municipal de Siles (Jaén). Referencia: 23094-1859-2026-04.
-https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39968 · https://www.boe.es/boe/dias/2026/12/03/pdfs/BOE-B-2026-39968.pdf
+## BOE-B-2026-40905 · 2026-12-14 · Anuncio de los Servicios Territoriales del Departamento de Territorio, Vivienda y Transición Ecológica en Lleida, por el que se somete a información pública la solicitud de declaración de utilidad pública del proyecto del parque eólico denominado PE Conca de Barberà III, de 45 MW, sobre terreno en suelo no urbanizable, en los términos municipales de Montoliu de Segarra y Talavera, en la comarca de La Segarra, y Llorac, en la comarca de La Conca de Barberà (exp. FUE-2020-01814439).
+https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40905 · https://www.boe.es/boe/dias/2026/12/14/pdfs/BOE-B-2026-40905.pdf
+- Parcelas colindantes verificadas con cartografia: 57 parcelas, 94.86 ha: 25178A00300180, 25178A00300181, 25178A00300194, 25178A00300195, 25178A00300196, 25178A00300197, 25178A00300198, 25178A00300199, 25178A00300201, 25178A00300202, 25178A00300203, 25178A00300207, 25178A00300208, 25178A00300209, 25178A00300210, 25178A00300213, 25178A00300214, 25178A00300215, 25178A00300216, 25178A00300218, 25178A00300219, 25178A00300220, 25178A00300221, 25178A00300222, 25178A00300223, 25178A00300224, 25178A00300225, 25178A00300226, 25178A00300227, 25178A00300228, 25178A00300230, 25178A00300231, 25178A00300232, 25178A00300235, 25178A00300236, 25178A00300237, 25178A00300238, 25178A00300239, 25178A00300240, 25178A00300242, 25178A00300243, 25178A00300244, 25178A00300246, 25178A00300247, 25178A00300248, 25178A00300249, 25178A00300260, 25178A00300261, 25178A00300262, 25178A00300337, 25178A00309015, 25178A00309016, 25178A00309017, 25178A00309018, 25178A00309019, 25178A00309020, 25178A00309022
+- Parcelas colindantes verificadas con cartografia: 14 parcelas, 23.06 ha: 25269A00100111, 25269A00100112, 25269A00100159, 25269A00100160, 25269A00100161, 25269A00100164, 25269A00100165, 25269A00100166, 25269A00100167, 25269A00100168, 25269A00100169, 25269A00100170, 25269A00109011, 25269A00109015
+- Parcelas colindantes verificadas con cartografia: 3 parcelas, 14.1 ha: 25269A00200008, 25269A00200010, 25269A00200011
+- Parcelas colindantes verificadas con cartografia: 2 parcelas, 0.05 ha: 25269A00200004, 25269A00200006
 | RC | municipio (prov) | pol/parc | ha | monte segun Catastro | cultivo dominante | construcciones | lat,lon | ocupacion suelo |
 |---|---|---|---|---|---|---|---|---|
-| 23082A005006300000ZS | SILES (JAÉN) | 0/0 | 82.118 | sin datos | - | 2 | 38.40622,-2.60369 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.b6d414b1-c342-4b37-9e3b-91d0d837e138","geometry":{"type":"Polyg |
+| 25178A00300180 | MONTOLIU DE SEGARRA (LLEIDA) | 3/180 | 1.193 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57822,1.28996 | - |
+| 25178A00300181 | MONTOLIU DE SEGARRA (LLEIDA) | 3/181 | 3.915 | monte (82% monte) | MONTE BAJO | 0 | 41.57823,1.28844 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.9d44c00b-5926-49a3-94cf-71ae1ea48493","geometry":{"type":"Polyg |
+| 25178A00300194 | MONTOLIU DE SEGARRA (LLEIDA) | 3/194 | 1.438 | monte (100% monte) | MONTE BAJO | 0 | 41.57650,1.28776 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.9ba6131c-9515-4aa1-830b-8c9a9754cb01","geometry":{"type":"Polyg |
+| 25178A00300195 | MONTOLIU DE SEGARRA (LLEIDA) | 3/195 | 3.756 | no_monte (44% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57533,1.28841 | - |
+| 25178A00300196 | MONTOLIU DE SEGARRA (LLEIDA) | 3/196 | 1.623 | monte (100% monte) | MONTE BAJO | 0 | 41.57631,1.28929 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.50908f9f-50e5-486a-b332-ea8c52461325","geometry":{"type":"Polyg |
+| 25178A00300197 | MONTOLIU DE SEGARRA (LLEIDA) | 3/197 | 1.406 | monte (100% monte) | MONTE BAJO | 0 | 41.57690,1.28989 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.8b254448-9dbb-40b7-86f5-0b757bf42cdb","geometry":{"type":"Polyg |
+| 25178A00300198 | MONTOLIU DE SEGARRA (LLEIDA) | 3/198 | 0.469 | monte (100% monte) | MONTE BAJO | 0 | 41.57611,1.29084 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.cef9045c-1e38-4711-b6b9-d4488f151d80","geometry":{"type":"Polyg |
+| 25178A00300199 | MONTOLIU DE SEGARRA (LLEIDA) | 3/199 | 1.012 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57685,1.29123 | - |
+| 25178A00300201 | MONTOLIU DE SEGARRA (LLEIDA) | 3/201 | 2.155 | monte (75% monte) | MONTE BAJO | 0 | 41.57546,1.29108 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.a48c695e-da88-427b-85c8-a41a3bcaf019","geometry":{"type":"Polyg |
+| 25178A00300202 | MONTOLIU DE SEGARRA (LLEIDA) | 3/202 | 2.681 | no_monte (39% monte) | MONTE BAJO | 0 | 41.57587,1.29269 | - |
+| 25178A00300203 | MONTOLIU DE SEGARRA (LLEIDA) | 3/203 | 3.968 | no_monte (41% monte) | LABOR -TIERRA ARABLE | 0 | 41.57569,1.29420 | - |
+| 25178A00300207 | MONTOLIU DE SEGARRA (LLEIDA) | 3/207 | 2.004 | no_monte (54% monte) | MONTE BAJO | 0 | 41.57484,1.29429 | - |
+| 25178A00300208 | MONTOLIU DE SEGARRA (LLEIDA) | 3/208 | 1.296 | no_monte (43% monte) | LABOR -TIERRA ARABLE | 0 | 41.57452,1.29545 | - |
+| 25178A00300209 | MONTOLIU DE SEGARRA (LLEIDA) | 3/209 | 1.136 | no_monte (49% monte) | LABOR -TIERRA ARABLE | 0 | 41.57435,1.29631 | - |
+| 25178A00300210 | MONTOLIU DE SEGARRA (LLEIDA) | 3/210 | 1.741 | no_monte (33% monte) | LABOR -TIERRA ARABLE | 0 | 41.57477,1.29718 | - |
+| 25178A00300213 | MONTOLIU DE SEGARRA (LLEIDA) | 3/213 | 0.556 | monte (100% monte) | MONTE BAJO | 0 | 41.57305,1.29963 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.4dcc0c17-f70d-4d02-8ba4-f52132f716f4","geometry":{"type":"Polyg |
+| 25178A00300214 | MONTOLIU DE SEGARRA (LLEIDA) | 3/214 | 0.791 | monte (100% monte) | MONTE BAJO | 0 | 41.57215,1.29987 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.22850eec-d49e-413b-819f-e40271371f10","geometry":{"type":"Polyg |
+| 25178A00300215 | MONTOLIU DE SEGARRA (LLEIDA) | 3/215 | 1.646 | monte (100% monte) | MONTE BAJO | 0 | 41.57187,1.30085 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.d801796a-2785-4577-ba28-0dd87fd5e6e4","geometry":{"type":"Polyg |
+| 25178A00300216 | MONTOLIU DE SEGARRA (LLEIDA) | 3/216 | 4.025 | no_monte (26% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57377,1.29930 | - |
+| 25178A00300218 | MONTOLIU DE SEGARRA (LLEIDA) | 3/218 | 0.755 | monte (100% monte) | MONTE BAJO | 0 | 41.57220,1.30164 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.4ca97675-66e3-4f74-9685-aa1c60520107","geometry":{"type":"Polyg |
+| 25178A00300219 | MONTOLIU DE SEGARRA (LLEIDA) | 3/219 | 6.221 | monte (87% monte) | MONTE BAJO | 0 | 41.57299,1.30333 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.fed7824a-304f-41c4-a9c4-f76b024422cd","geometry":{"type":"Polyg |
+| 25178A00300220 | MONTOLIU DE SEGARRA (LLEIDA) | 3/220 | 0.343 | monte (100% monte) | MONTE BAJO | 0 | 41.57137,1.30387 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.fe785d3c-10b6-4408-8e04-f9f2311e2b78","geometry":{"type":"Polyg |
+| 25178A00300221 | MONTOLIU DE SEGARRA (LLEIDA) | 3/221 | 0.661 | monte (100% monte) | MONTE BAJO | 0 | 41.57146,1.30303 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.63eecda1-4e1d-4b26-bbab-032b3a7ce1b4","geometry":{"type":"Polyg |
+| 25178A00300222 | MONTOLIU DE SEGARRA (LLEIDA) | 3/222 | 0.027 | monte (100% monte) | MONTE BAJO | 0 | 41.57085,1.30287 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.063489e8-f05e-4a7b-9774-3146301b3eda","geometry":{"type":"Polyg |
+| 25178A00300223 | MONTOLIU DE SEGARRA (LLEIDA) | 3/223 | 0.56 | monte (100% monte) | MONTE BAJO | 0 | 41.57093,1.30223 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.facb1c28-66ac-4aa6-ba9b-390f8fbde049","geometry":{"type":"Polyg |
+| 25178A00300224 | MONTOLIU DE SEGARRA (LLEIDA) | 3/224 | 4.498 | no_monte (46% monte) | LABOR O LABRADÍO SECANO | 0 | 41.56891,1.29966 | - |
+| 25178A00300225 | MONTOLIU DE SEGARRA (LLEIDA) | 3/225 | 0.096 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.56973,1.29982 | - |
+| 25178A00300226 | MONTOLIU DE SEGARRA (LLEIDA) | 3/226 | 2.001 | no_monte (13% monte) | LABOR -TIERRA ARABLE | 0 | 41.57058,1.30054 | - |
+| 25178A00300227 | MONTOLIU DE SEGARRA (LLEIDA) | 3/227 | 2.217 | no_monte (8% monte) | LABOR -TIERRA ARABLE | 0 | 41.57121,1.29951 | - |
+| 25178A00300228 | MONTOLIU DE SEGARRA (LLEIDA) | 3/228 | 0.394 | no_monte (0% monte) | PINO CARRASCO (PINUS HALEPENSIS) | 0 | 41.56952,1.29939 | - |
+| 25178A00300230 | MONTOLIU DE SEGARRA (LLEIDA) | 3/230 | 0.476 | no_monte (44% monte) | LABOR -TIERRA ARABLE | 0 | 41.56971,1.29845 | - |
+| 25178A00300231 | MONTOLIU DE SEGARRA (LLEIDA) | 3/231 | 1.949 | no_monte (19% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57042,1.29748 | - |
+| 25178A00300232 | MONTOLIU DE SEGARRA (LLEIDA) | 3/232 | 3.806 | monte (98% monte) | MONTE BAJO | 0 | 41.57183,1.29793 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.d41bde3b-3cc7-44e3-b4dd-9c1b52ce9d62","geometry":{"type":"Polyg |
+| 25178A00300235 | MONTOLIU DE SEGARRA (LLEIDA) | 3/235 | 1.281 | monte (100% monte) | MONTE BAJO | 0 | 41.56894,1.29760 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.42376933-c2b6-4035-a8f5-447de7d0dde6","geometry":{"type":"Polyg |
+| 25178A00300236 | MONTOLIU DE SEGARRA (LLEIDA) | 3/236 | 2.196 | monte (60% monte) | MONTE BAJO | 0 | 41.56852,1.29639 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.017c5122-55f1-4063-8109-b619b2f8d1fb","geometry":{"type":"Polyg |
+| 25178A00300237 | MONTOLIU DE SEGARRA (LLEIDA) | 3/237 | 0.135 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.56954,1.29618 | - |
+| 25178A00300238 | MONTOLIU DE SEGARRA (LLEIDA) | 3/238 | 2.146 | no_monte (16% monte) | LABOR -TIERRA ARABLE | 0 | 41.57087,1.29587 | - |
+| 25178A00300239 | MONTOLIU DE SEGARRA (LLEIDA) | 3/239 | 1.249 | no_monte (5% monte) | LABOR -TIERRA ARABLE | 0 | 41.57221,1.29587 | - |
+| 25178A00300240 | MONTOLIU DE SEGARRA (LLEIDA) | 3/240 | 3.356 | no_monte (23% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57310,1.29640 | - |
+| 25178A00300242 | MONTOLIU DE SEGARRA (LLEIDA) | 3/242 | 2.439 | no_monte (27% monte) | LABOR -TIERRA ARABLE | 0 | 41.57306,1.29351 | - |
+| 25178A00300243 | MONTOLIU DE SEGARRA (LLEIDA) | 3/243 | 0.901 | no_monte (36% monte) | LABOR -TIERRA ARABLE | 0 | 41.57221,1.29448 | - |
+| 25178A00300244 | MONTOLIU DE SEGARRA (LLEIDA) | 3/244 | 6.295 | monte (65% monte) | MONTE BAJO | 0 | 41.57101,1.29374 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.e35071b9-8259-4ad3-93ce-079ce34b0e5c","geometry":{"type":"Polyg |
+| 25178A00300246 | MONTOLIU DE SEGARRA (LLEIDA) | 3/246 | 1.823 | no_monte (48% monte) | LABOR -TIERRA ARABLE | 0 | 41.56821,1.29511 | - |
+| 25178A00300247 | MONTOLIU DE SEGARRA (LLEIDA) | 3/247 | 0.8 | monte (100% monte) | MONTE BAJO | 0 | 41.56918,1.29403 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.dfca13a7-8a98-4c7d-acd7-f787c5e6db5d","geometry":{"type":"Polyg |
+| 25178A00300248 | MONTOLIU DE SEGARRA (LLEIDA) | 3/248 | 1.021 | monte (100% monte) | MONTE BAJO | 0 | 41.56825,1.29401 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.1a32a574-f2a8-4802-8482-3c9281d1e784","geometry":{"type":"Polyg |
+| 25178A00300249 | MONTOLIU DE SEGARRA (LLEIDA) | 3/249 | 0.288 | monte (100% monte) | MONTE BAJO | 0 | 41.56744,1.29404 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.b2e5f349-b400-476b-acaf-f9aafec930fe","geometry":{"type":"Polyg |
+| 25178A00300260 | MONTOLIU DE SEGARRA (LLEIDA) | 3/260 | 0.836 | monte (68% monte) | MONTE BAJO | 0 | 41.57228,1.29149 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.741e7295-5ff7-4d20-bd8f-5c5c31fef2fa","geometry":{"type":"Polyg |
+| 25178A00300261 | MONTOLIU DE SEGARRA (LLEIDA) | 3/261 | 2.156 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57334,1.29163 | - |
+| 25178A00300262 | MONTOLIU DE SEGARRA (LLEIDA) | 3/262 | 5.166 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57432,1.28961 | - |
+| 25178A00300337 | MONTOLIU DE SEGARRA (LLEIDA) | 3/337 | 0.066 | monte (100% monte) | MONTE BAJO | 0 | 41.57289,1.29886 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.379f3585-2e0c-46ec-a69c-16d30126b9f1","geometry":{"type":"Polyg |
+| 25178A00309015 | MONTOLIU DE SEGARRA (LLEIDA) | 3/9015 | 0.537 | no_monte (0% monte) | IMPRODUCTIVO | 0 | 41.56987,1.29774 | - |
+| 25178A00309016 | MONTOLIU DE SEGARRA (LLEIDA) | 3/9016 | 0.063 | no_monte (0% monte) | IMPRODUCTIVO | 0 | 41.57169,1.30306 | - |
+| 25178A00309017 | MONTOLIU DE SEGARRA (LLEIDA) | 3/9017 | 0.071 | no_monte (0% monte) | IMPRODUCTIVO | 0 | 41.57286,1.30078 | - |
+| 25178A00309018 | MONTOLIU DE SEGARRA (LLEIDA) | 3/9018 | 0.559 | no_monte (0% monte) | IMPRODUCTIVO | 0 | 41.57289,1.29872 | - |
+| 25178A00309019 | MONTOLIU DE SEGARRA (LLEIDA) | 3/9019 | 0.354 | no_monte (0% monte) | VÍA DE COMUNICACIÓN DE DOMINIO PÚBLICO | 0 | 41.57818,1.28565 | - |
+| 25178A00309020 | MONTOLIU DE SEGARRA (LLEIDA) | 3/9020 | 0.271 | no_monte (0% monte) | IMPRODUCTIVO | 0 | 41.57528,1.29030 | - |
+| 25178A00309022 | MONTOLIU DE SEGARRA (LLEIDA) | 3/9022 | 0.04 | no_monte (0% monte) | IMPRODUCTIVO | 0 | 41.57137,1.30351 | - |
+| 25269A00100111 | TALAVERA (LLEIDA) | 1/111 | 2.267 | no_monte (28% monte) | LABOR -TIERRA ARABLE | 0 | 41.58694,1.32381 | - |
+| 25269A00100112 | TALAVERA (LLEIDA) | 1/112 | 2.372 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.58651,1.32595 | - |
+| 25269A00100159 | TALAVERA (LLEIDA) | 1/159 | 5.278 | no_monte (8% monte) | LABOR O LABRADÍO SECANO | 0 | 41.58484,1.32502 | - |
+| 25269A00100160 | TALAVERA (LLEIDA) | 1/160 | 1.509 | no_monte (6% monte) | LABOR O LABRADÍO SECANO | 0 | 41.58497,1.32357 | - |
+| 25269A00100161 | TALAVERA (LLEIDA) | 1/161 | 0.035 | no_monte (5% monte) | LABOR -TIERRA ARABLE | 2 | 41.58558,1.32199 | - |
+| 25269A00100164 | TALAVERA (LLEIDA) | 1/164 | 1.172 | no_monte (45% monte) | LABOR O LABRADÍO SECANO | 0 | 41.58448,1.32154 | - |
+| 25269A00100165 | TALAVERA (LLEIDA) | 1/165 | 1.1 | no_monte (13% monte) | LABOR O LABRADÍO SECANO | 0 | 41.58378,1.32715 | - |
+| 25269A00100166 | TALAVERA (LLEIDA) | 1/166 | 0.164 | monte (100% monte) | MONTE BAJO | 0 | 41.58302,1.32699 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.970cce91-5984-4d62-8442-78461b756c2e","geometry":{"type":"Polyg |
+| 25269A00100167 | TALAVERA (LLEIDA) | 1/167 | 3.43 | no_monte (5% monte) | LABOR -TIERRA ARABLE | 0 | 41.58389,1.32840 | - |
+| 25269A00100168 | TALAVERA (LLEIDA) | 1/168 | 4.781 | no_monte (11% monte) | LABOR -TIERRA ARABLE | 0 | 41.58297,1.33018 | - |
+| 25269A00100169 | TALAVERA (LLEIDA) | 1/169 | 0.289 | no_monte (17% monte) | LABOR O LABRADÍO SECANO | 0 | 41.58202,1.33140 | - |
+| 25269A00100170 | TALAVERA (LLEIDA) | 1/170 | 0.033 | no_monte (0% monte) | IMPRODUCTIVO | 1 | 41.58192,1.33189 | - |
+| 25269A00109011 | TALAVERA (LLEIDA) | 1/9011 | 0.248 | no_monte (0% monte) | VÍA DE COMUNICACIÓN DE DOMINIO PÚBLICO | 0 | 41.58383,1.32233 | - |
+| 25269A00109015 | TALAVERA (LLEIDA) | 1/9015 | 0.386 | no_monte (0% monte) | IMPRODUCTIVO | 0 | 41.58227,1.32854 | - |
+| 25269A00200001 | TALAVERA (LLEIDA) | 2/1 | 0.008 | no_monte (15% monte) | LABOR O LABRADÍO SECANO | 1 | 41.57239,1.30575 | - |
+| 25269A00200003 | TALAVERA (LLEIDA) | 2/3 | 0.012 | no_monte (21% monte) | LABOR -TIERRA ARABLE | 1 | 41.57093,1.31049 | - |
+| 25269A00200004 | TALAVERA (LLEIDA) | 2/4 | 0.025 | no_monte (0% monte) | IMPRODUCTIVO | 3 | 41.57228,1.30878 | - |
+| 25269A00200006 | TALAVERA (LLEIDA) | 2/6 | 0.025 | no_monte (8% monte) | LABOR O LABRADÍO SECANO | 1 | 41.57394,1.30877 | - |
+| 25269A00200007 | TALAVERA (LLEIDA) | 2/7 | 24.227 | no_monte (34% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57563,1.31292 | - |
+| 25269A00200008 | TALAVERA (LLEIDA) | 2/8 | 3.623 | no_monte (24% monte) | LABOR -TIERRA ARABLE | 0 | 41.57294,1.31401 | - |
+| 25269A00200009 | TALAVERA (LLEIDA) | 2/9 | 10.645 | no_monte (5% monte) | LABOR -TIERRA ARABLE | 0 | 41.57042,1.31357 | - |
+| 25269A00200010 | TALAVERA (LLEIDA) | 2/10 | 8.768 | no_monte (24% monte) | LABOR -TIERRA ARABLE | 0 | 41.57145,1.31609 | - |
+| 25269A00200011 | TALAVERA (LLEIDA) | 2/11 | 1.707 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57336,1.31651 | - |
+| 25269A00200012 | TALAVERA (LLEIDA) | 2/12 | 1.024 | no_monte (43% monte) | LABOR -TIERRA ARABLE | 0 | 41.57382,1.31776 | - |
+| 25269A00200013 | TALAVERA (LLEIDA) | 2/13 | 1.539 | no_monte (18% monte) | LABOR -TIERRA ARABLE | 0 | 41.57479,1.31856 | - |
+| 25269A00200016 | TALAVERA (LLEIDA) | 2/16 | 4.373 | monte (91% monte) | PINAR MADERABLE | 0 | 41.57708,1.31766 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.5bc6a927-f33b-4005-9d65-7ce6b9207449","geometry":{"type":"Polyg |
+| 25269A00200017 | TALAVERA (LLEIDA) | 2/17 | 3.72 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57882,1.31720 | - |
+| 25269A00200021 | TALAVERA (LLEIDA) | 2/21 | 2.63 | no_monte (13% monte) | PINO CARRASCO (PINUS HALEPENSIS) | 0 | 41.58204,1.31769 | - |
+| 25269A00200022 | TALAVERA (LLEIDA) | 2/22 | 0.384 | no_monte (18% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57999,1.31694 | - |
+| 25269A00200023 | TALAVERA (LLEIDA) | 2/23 | 0.059 | no_monte (16% monte) | LABOR -TIERRA ARABLE | 1 | 41.58221,1.31845 | - |
+| 25269A00200024 | TALAVERA (LLEIDA) | 2/24 | 0.829 | no_monte (28% monte) | LABOR O LABRADÍO SECANO | 0 | 41.58197,1.31959 | - |
+| 25269A00200025 | TALAVERA (LLEIDA) | 2/25 | 0.327 | monte (100% monte) | MONTE BAJO | 0 | 41.58274,1.31904 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.ae9217bc-1431-4efe-bd99-65767c1e953a","geometry":{"type":"Polyg |
+| 25269A00200026 | TALAVERA (LLEIDA) | 2/26 | 0.42 | monte (100% monte) | MONTE BAJO | 0 | 41.58283,1.31951 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.24fd13f9-9a9a-4438-bc78-1cc5eb13c648","geometry":{"type":"Polyg |
+| 25269A00200027 | TALAVERA (LLEIDA) | 2/27 | 0.687 | monte (100% monte) | MONTE BAJO | 0 | 41.58262,1.32015 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.a135f912-8cd9-4c38-abe7-e033b41e0d27","geometry":{"type":"Polyg |
+| 25269A00200028 | TALAVERA (LLEIDA) | 2/28 | 4.511 | no_monte (39% monte) | LABOR O LABRADÍO SECANO | 0 | 41.58238,1.32129 | - |
+| 25269A00200029 | TALAVERA (LLEIDA) | 2/29 | 0.141 | monte (100% monte) | MONTE BAJO | 0 | 41.58390,1.32027 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.5a8414f3-b233-450d-a5eb-9cad3b5e2d09","geometry":{"type":"Polyg |
+| 25269A00200030 | TALAVERA (LLEIDA) | 2/30 | 0.235 | monte (97% monte) | MONTE BAJO | 0 | 41.58366,1.32176 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.b34c3830-1f65-4e6c-98f6-bb1c31d0a49f","geometry":{"type":"Polyg |
+| 25269A00200031 | TALAVERA (LLEIDA) | 2/31 | 0.139 | monte (100% monte) | PINAR MADERABLE | 0 | 41.58371,1.32265 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.723e442e-bda0-49fc-a760-8bc1a5179a2e","geometry":{"type":"Polyg |
+| 25269A00200032 | TALAVERA (LLEIDA) | 2/32 | 0.036 | monte (100% monte) | PINAR MADERABLE | 0 | 41.58366,1.32318 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.142ee309-4fef-4da9-a5b1-34cbe6a29e1e","geometry":{"type":"Polyg |
+| 25269A00200042 | TALAVERA (LLEIDA) | 2/42 | 0.321 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57775,1.31945 | - |
+| 25269A00200046 | TALAVERA (LLEIDA) | 2/46 | 2.848 | no_monte (6% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57697,1.32002 | - |
+| 25269A00200047 | TALAVERA (LLEIDA) | 2/47 | 0.277 | monte (100% monte) | PINAR MADERABLE | 0 | 41.57573,1.31938 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.6fdf7309-4641-41a3-8a60-baea3b8a6ec7","geometry":{"type":"Polyg |
+| 25269A00200048 | TALAVERA (LLEIDA) | 2/48 | 2.844 | no_monte (29% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57498,1.32102 | - |
+| 25269A00200053 | TALAVERA (LLEIDA) | 2/53 | 4.985 | no_monte (13% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57045,1.31839 | - |
+| 25269A00200061 | TALAVERA (LLEIDA) | 2/61 | 3.638 | no_monte (5% monte) | LABOR -TIERRA ARABLE | 0 | 41.56899,1.32507 | - |
+| 25269A00200062 | TALAVERA (LLEIDA) | 2/62 | 4.658 | no_monte (27% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57125,1.32583 | - |
+| 25269A00200063 | TALAVERA (LLEIDA) | 2/63 | 2.271 | no_monte (4% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57031,1.32747 | - |
+| 25269A00200064 | TALAVERA (LLEIDA) | 2/64 | 0.478 | monte (100% monte) | MONTE BAJO | 0 | 41.57012,1.32814 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.512a911d-75fe-45ce-8673-37bd8d435d87","geometry":{"type":"Polyg |
+| 25269A00200067 | TALAVERA (LLEIDA) | 2/67 | 1.86 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57114,1.32900 | - |
+| 25269A00200068 | TALAVERA (LLEIDA) | 2/68 | 1.48 | monte (67% monte) | PINAR MADERABLE | 0 | 41.57225,1.32878 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.3a0e5794-b3dd-41e7-86fb-9e39bd7739c1","geometry":{"type":"Polyg |
+| 25269A00200069 | TALAVERA (LLEIDA) | 2/69 | 1.391 | no_monte (31% monte) | LABOR -TIERRA ARABLE | 0 | 41.57245,1.32741 | - |
+| 25269A00200070 | TALAVERA (LLEIDA) | 2/70 | 1.04 | no_monte (29% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57325,1.32928 | - |
+| 25269A00200071 | TALAVERA (LLEIDA) | 2/71 | 4.792 | no_monte (38% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57296,1.33063 | - |
+| 25269A00200072 | TALAVERA (LLEIDA) | 2/72 | 0.069 | monte (100% monte) | MONTE BAJO | 0 | 41.57426,1.32980 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.1c89f477-1947-418b-b915-1d1b3bbba011","geometry":{"type":"Polyg |
+| 25269A00200073 | TALAVERA (LLEIDA) | 2/73 | 0.015 | no_monte (7% monte) | LABOR O LABRADÍO SECANO | 1 | 41.57534,1.33105 | - |
+| 25269A00200074 | TALAVERA (LLEIDA) | 2/74 | 5.764 | no_monte (7% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57457,1.32857 | - |
+| 25269A00200083 | TALAVERA (LLEIDA) | 2/83 | 2.232 | no_monte (15% monte) | LABOR -TIERRA ARABLE | 0 | 41.57598,1.32332 | - |
+| 25269A00200084 | TALAVERA (LLEIDA) | 2/84 | 2.675 | no_monte (27% monte) | LABOR -TIERRA ARABLE | 0 | 41.57578,1.32161 | - |
+| 25269A00200085 | TALAVERA (LLEIDA) | 2/85 | 0.321 | no_monte (31% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57679,1.32287 | - |
+| 25269A00200088 | TALAVERA (LLEIDA) | 2/88 | 0.097 | monte (100% monte) | MONTE BAJO | 0 | 41.57629,1.32486 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.aa13af59-a3ea-4b80-93c2-b4c28f107951","geometry":{"type":"Polyg |
+| 25269A00200089 | TALAVERA (LLEIDA) | 2/89 | 0.454 | monte (100% monte) | MONTE BAJO | 0 | 41.57656,1.32736 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.e5f667fe-f93d-40c8-a40b-e977f44541e1","geometry":{"type":"Polyg |
+| 25269A00200094 | TALAVERA (LLEIDA) | 2/94 | 3.842 | no_monte (2% monte) | LABOR O LABRADÍO SECANO | 0 | 41.58129,1.32407 | - |
+| 25269A00200095 | TALAVERA (LLEIDA) | 2/95 | 12.074 | no_monte (5% monte) | LABOR O LABRADÍO SECANO | 0 | 41.58080,1.32605 | - |
+
+## BOE-B-2026-40564 · 2026-12-11 · Corrección de errores de la Resolución de la Delegación del Gobierno en Aragón por la que se convoca el levantamiento de actas previas a la ocupación de las fincas afectadas por el proyecto PEol-253, que comprende la línea eléctrica a 400kV para la evacuación de la instalación eólica Cabezuelas, en los términos municipales de Bordalba, Embid de Ariza, Bubierca, Castejón de las Armas, Ateca y Terrer en la provincia de Zaragoza.
+https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40564 · https://www.boe.es/boe/dias/2026/12/11/pdfs/BOE-B-2026-40564.pdf
+(sin referencias catastrales en el texto; revisar el anuncio)
+
+## BOE-B-2026-40599 · 2026-12-11 · Resolución de 3 de noviembre de 2026, de la Dirección General de Transición Energética y Economía Circular por la que se convoca para el levantamiento de Actas Previas a la Ocupación de las fincas afectadas por el proyecto de una aéreo-subterránea de 66kV de doble circuito entre la línea Tres Cantos-Venteros- El Águila de 66kV y la subestación ST Fuente Hito (ISE274), en los términos municipales de San Sebastián de los Reyes y Alcobendas. EXE 07/26.
+https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40599 · https://www.boe.es/boe/dias/2026/12/11/pdfs/BOE-B-2026-40599.pdf
+(sin referencias catastrales en el texto; revisar el anuncio)
+
+## BOE-B-2026-39968 · 2026-12-03 · Anuncio de la Confederación Hidrográfica del Guadalquivir por el que se somete a información pública la solicitud de aprovechamiento de pastos en el Dominio Público Hidráulico del Embalse de Siles, en ambas márgenes (parte de la parcela 23082A005006300000ZS), término municipal de Siles (Jaén). Referencia: 23094-1859-2026-04.
+https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39968 · https://www.boe.es/boe/dias/2026/12/03/pdfs/BOE-B-2026-39968.pdf
+(sin referencias catastrales en el texto; revisar el anuncio)
 
 ## BOE-B-2026-39859 · 2026-12-02 · Resolución de la Delegación del Gobierno en Aragón por la que se convoca el levantamiento de actas previas a la ocupación de las fincas afectadas por el proyecto PEol-253, que comprende la línea eléctrica a 400kV para la evacuación de la instalación eólica Cabezuelas, en los términos municipales de Bordalba, Embid de Ariza, Bubierca, Castejón de las Armas, Ateca y Terrer en la provincia de Zaragoza.
 https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39859 · https://www.boe.es/boe/dias/2026/12/02/pdfs/BOE-B-2026-39859.pdf
-- Parcelas colindantes verificadas con cartografia: 2 parcelas, 6.0 ha: 50054A01000480, 50054A01000420
-- Parcelas colindantes verificadas con cartografia: 4 parcelas, 4.84 ha: 50054A00200101, 50054A00200120, 50054A00200151, 50054A00200119
-- Parcelas colindantes verificadas con cartografia: 3 parcelas, 4.09 ha: 50054A00200275, 50054A00200274, 50054A00200277
-- Parcelas colindantes verificadas con cartografia: 4 parcelas, 4.03 ha: 50076A00100373, 50076A00100377, 50076A00100379, 50076A00100383
-- Parcelas colindantes verificadas con cartografia: 3 parcelas, 3.46 ha: 50054A01000183, 50054A01000170, 50054A01000162
-- Parcelas colindantes verificadas con cartografia: 5 parcelas, 3.0 ha: 50256A01100026, 50256A01100020, 50256A01100022, 50256A01100028, 50256A01100023
-- Parcelas colindantes verificadas con cartografia: 3 parcelas, 2.51 ha: 50256A01100070, 50256A01100071, 50256A01100067
-- Parcelas colindantes verificadas con cartografia: 4 parcelas, 2.25 ha: 50054A00200547, 50054A00200550, 50054A00200548, 50054A00200561
-- Parcelas colindantes verificadas con cartografia: 2 parcelas, 1.43 ha: 50096A00100020, 50096A00100019
-- Parcelas colindantes verificadas con cartografia: 2 parcelas, 1.12 ha: 50076A00100558, 50076A00100556
-- Parcelas colindantes verificadas con cartografia: 2 parcelas, 1.06 ha: 50096A00100254, 50096A00100252
-- Parcelas colindantes verificadas con cartografia: 2 parcelas, 1.04 ha: 50096A00100013, 50096A00100009
-- Parcelas colindantes verificadas con cartografia: 2 parcelas, 0.48 ha: 50096A01300011, 50096A01300132
-| RC | municipio (prov) | pol/parc | ha | monte segun Catastro | cultivo dominante | construcciones | lat,lon | ocupacion suelo |
-|---|---|---|---|---|---|---|---|---|
-| 50054A01000291 | BORDALBA (ZARAGOZA) | 10/291 | 0.641 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.43965,-2.10065 | - |
-| 50054A01000292 | BORDALBA (ZARAGOZA) | 10/292 | 0.298 | dudoso (0% monte) | PASTOS | 0 | 41.43801,-2.10082 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.b9b800d2-4736-4948-91ef-2457ac29fa33","geometry":{"type":"Polyg |
-| 50054A00200547 | BORDALBA (ZARAGOZA) | 2/547 | 0.388 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.42196,-2.04002 | - |
-| 50054A00200275 | BORDALBA (ZARAGOZA) | 2/275 | 0.861 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.43200,-2.06591 | - |
-| 50054A00200274 | BORDALBA (ZARAGOZA) | 2/274 | 0.819 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.43150,-2.06602 | - |
-| 50054A00200550 | BORDALBA (ZARAGOZA) | 2/550 | 0.726 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.42291,-2.04021 | - |
-| 50054A01000132 | BORDALBA (ZARAGOZA) | 10/132 | 0.803 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.43707,-2.08237 | - |
-| 50054A00100115 | BORDALBA (ZARAGOZA) | 1/115 | 0.58 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.43693,-2.07767 | - |
-| 50054A01000386 | BORDALBA (ZARAGOZA) | 10/386 | 0.34 | dudoso (0% monte) | PASTOS | 0 | 41.43588,-2.09227 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.10425b8f-7253-478a-8448-1a20acdd0924","geometry":{"type":"Polyg |
-| 50054A01000275 | BORDALBA (ZARAGOZA) | 10/275 | 1.265 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.44057,-2.10002 | - |
-| 50054A01000419 | BORDALBA (ZARAGOZA) | 10/419 | 2.686 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.43405,-2.10309 | - |
-| 50054A01000422 | BORDALBA (ZARAGOZA) | 10/422 | 1.762 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.43331,-2.09703 | - |
-| 50054A01000480 | BORDALBA (ZARAGOZA) | 10/480 | 0.714 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.43270,-2.09986 | - |
-| 50054A01000420 | BORDALBA (ZARAGOZA) | 10/420 | 5.288 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.43200,-2.10197 | - |
-| 50054A00200101 | BORDALBA (ZARAGOZA) | 2/101 | 1.403 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.42892,-2.05358 | - |
-| 50054A00200486 | BORDALBA (ZARAGOZA) | 2/486 | 1.045 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.42716,-2.04132 | - |
-| 50054A00200489 | BORDALBA (ZARAGOZA) | 2/489 | 1.726 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.42573,-2.04029 | - |
-| 50054A00200548 | BORDALBA (ZARAGOZA) | 2/548 | 0.507 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.42243,-2.04007 | - |
-| 50054A00200631 | BORDALBA (ZARAGOZA) | 2/631 | 0.197 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.43272,-2.06139 | - |
-| 50054A00100147 | BORDALBA (ZARAGOZA) | 1/147 | 0.739 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.43595,-2.07372 | - |
-| 50054A01000183 | BORDALBA (ZARAGOZA) | 10/183 | 1.847 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.44036,-2.08739 | - |
-| 50054A00200140 | BORDALBA (ZARAGOZA) | 2/140 | 0.796 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.43159,-2.05352 | - |
-| 50054A00200584 | BORDALBA (ZARAGOZA) | 2/584 | 1.532 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.43389,-2.06480 | - |
-| 50054A00200120 | BORDALBA (ZARAGOZA) | 2/120 | 2.026 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.42902,-2.05180 | - |
-| 50054A01000172 | BORDALBA (ZARAGOZA) | 10/172 | 0.073 | dudoso (0% monte) | PASTOS | 0 | 41.44014,-2.08888 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.2211762c-c54f-45b8-8012-e9b52304a964","geometry":{"type":"Polyg |
-| 50054A00200277 | BORDALBA (ZARAGOZA) | 2/277 | 2.406 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.43199,-2.06424 | - |
-| 50054A00200561 | BORDALBA (ZARAGOZA) | 2/561 | 0.634 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.42202,-2.04106 | - |
-| 50054A00200151 | BORDALBA (ZARAGOZA) | 2/151 | 0.987 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.42978,-2.05294 | - |
-| 50054A00200119 | BORDALBA (ZARAGOZA) | 2/119 | 0.421 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.43045,-2.05228 | - |
-| 50054A01000170 | BORDALBA (ZARAGOZA) | 10/170 | 0.686 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.43922,-2.08716 | - |
-| 50054A00100121 | BORDALBA (ZARAGOZA) | 1/121 | 0.55 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.43468,-2.07397 | - |
-| 50054A00200516 | BORDALBA (ZARAGOZA) | 2/516 | 0.639 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.42488,-2.03801 | - |
-| 50054A00200563 | BORDALBA (ZARAGOZA) | 2/563 | 0.47 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.42150,-2.04288 | - |
-| 50054A01000286 | BORDALBA (ZARAGOZA) | 10/286 | 0.198 | dudoso (0% monte) | PASTOS | 0 | 41.44185,-2.10048 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.63729160-fd87-4443-b58c-f230706f3139","geometry":{"type":"Polyg |
-| 50054A01000162 | BORDALBA (ZARAGOZA) | 10/162 | 0.93 | dudoso (0% monte) | PASTOS | 0 | 41.43889,-2.08701 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.623df2be-773e-46d6-a4f1-beb846a6c099","geometry":{"type":"Polyg |
-| 50076A00200032 | CASTEJON DE LAS ARMAS (ZARAGOZA) | 2/32 | 0.478 | dudoso (0% monte) | PASTOS | 0 | 41.30815,-1.80511 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.2814379c-d619-4090-8abc-ff116a701f3f","geometry":{"type":"Polyg |
-| 50076A00100373 | CASTEJON DE LAS ARMAS (ZARAGOZA) | 1/373 | 0.919 | dudoso (0% monte) | PASTOS | 0 | 41.31941,-1.82382 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.13b54f91-3265-4fe8-8d78-1c1534a4db6d","geometry":{"type":"Polyg |
-| 50076A00200029 | CASTEJON DE LAS ARMAS (ZARAGOZA) | 2/29 | 0.285 | dudoso (0% monte) | PASTOS | 0 | 41.30933,-1.80533 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.9219986d-d219-43e8-9f97-2f3a215a70d9","geometry":{"type":"Polyg |
-| 50076A00100558 | CASTEJON DE LAS ARMAS (ZARAGOZA) | 1/558 | 0.594 | dudoso (0% monte) | PASTOS | 0 | 41.31191,-1.82136 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.a316c104-d9c7-4739-af64-ec27ccb866a1","geometry":{"type":"Polyg |
-| 50076A00200096 | CASTEJON DE LAS ARMAS (ZARAGOZA) | 2/96 | 0.466 | no_monte (0% monte) | ALMENDRO SECANO | 0 | 41.30755,-1.80709 | - |
-| 50076A00400079 | CASTEJON DE LAS ARMAS (ZARAGOZA) | 4/79 | 0.436 | dudoso (0% monte) | PASTOS | 0 | 41.30677,-1.81915 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.0e4a999e-de03-4f38-a576-ceac145f73a9","geometry":{"type":"Polyg |
-| 50076A00400203 | CASTEJON DE LAS ARMAS (ZARAGOZA) | 4/203 | 0.294 | dudoso (0% monte) | PASTOS | 0 | 41.30425,-1.81284 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.0d578044-5fc2-4094-821e-371695a84ad4","geometry":{"type":"Polyg |
-| 50076A00100556 | CASTEJON DE LAS ARMAS (ZARAGOZA) | 1/556 | 0.522 | dudoso (0% monte) | PASTOS | 0 | 41.31110,-1.82181 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.f45ee472-fa6e-458c-80e4-8c05a22137d3","geometry":{"type":"Polyg |
-| 50076A00400137 | CASTEJON DE LAS ARMAS (ZARAGOZA) | 4/137 | 0.176 | dudoso (0% monte) | PASTOS | 0 | 41.30608,-1.81726 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.fccdb22e-3de8-42e8-a761-ffe5f4a23743","geometry":{"type":"Polyg |
-| 50076A00100563 | CASTEJON DE LAS ARMAS (ZARAGOZA) | 1/563 | 0.297 | dudoso (0% monte) | PASTOS | 0 | 41.31279,-1.82206 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.df7ef9f9-308f-4e12-b3eb-1e5ff5c3a15f","geometry":{"type":"Polyg |
-| 50076A00400181 | CASTEJON DE LAS ARMAS (ZARAGOZA) | 4/181 | 1.111 | dudoso (0% monte) | PASTOS | 0 | 41.30542,-1.81553 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.4d152cc9-228d-4373-aae3-ec8a9e1e5dc4","geometry":{"type":"Polyg |
-| 50076A00100377 | CASTEJON DE LAS ARMAS (ZARAGOZA) | 1/377 | 0.106 | no_monte (0% monte) | FRUTALES SECANO | 0 | 41.31710,-1.82288 | - |
-| 50076A00100379 | CASTEJON DE LAS ARMAS (ZARAGOZA) | 1/379 | 0.373 | no_monte (0% monte) | FRUTALES SECANO | 0 | 41.31694,-1.82320 | - |
-| 50076A00100565 | CASTEJON DE LAS ARMAS (ZARAGOZA) | 1/565 | 0.667 | dudoso (0% monte) | PASTOS | 0 | 41.31337,-1.82240 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.9d2e9a99-af88-4ff5-9396-e06da60431da","geometry":{"type":"Polyg |
-| 50076A00400158 | CASTEJON DE LAS ARMAS (ZARAGOZA) | 4/158 | 0.815 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.30532,-1.81774 | - |
-| 50076A00100072 | CASTEJON DE LAS ARMAS (ZARAGOZA) | 1/72 | 0.075 | dudoso (0% monte) | PASTOS | 0 | 41.31905,-1.82484 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.485044df-abf3-46d5-b43d-188168cb7c42","geometry":{"type":"Polyg |
-| 50076A00100311 | CASTEJON DE LAS ARMAS (ZARAGOZA) | 1/311 | 0.043 | no_monte (0% monte) | LABOR O LABRADÍO REGADÍO | 0 | 41.31886,-1.82558 | - |
-| 50076A00200014 | CASTEJON DE LAS ARMAS (ZARAGOZA) | 2/14 | 0.483 | monte (100% monte) | MATORRAL | 0 | 41.31156,-1.80074 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.f350b534-dcde-43f6-92a3-3d0ce81dde04","geometry":{"type":"Polyg |
-| 50076A00100383 | CASTEJON DE LAS ARMAS (ZARAGOZA) | 1/383 | 2.635 | dudoso (0% monte) | PASTOS | 0 | 41.31786,-1.82353 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.a80966d4-9a57-4de5-86d3-95f746f196ad","geometry":{"type":"Polyg |
-| 50256A01100026 | TERRER (ZARAGOZA) | 11/26 | 0.801 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.34349,-1.75736 | - |
-| 50256A01100070 | TERRER (ZARAGOZA) | 11/70 | 1.097 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.34152,-1.75881 | - |
-| 50256A01100071 | TERRER (ZARAGOZA) | 11/71 | 0.84 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.34245,-1.75843 | - |
-| 50256A01100076 | TERRER (ZARAGOZA) | 11/76 | 0.072 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.34325,-1.75826 | - |
-| 50256A01100077 | TERRER (ZARAGOZA) | 11/77 | 0.317 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.34404,-1.75859 | - |
-| 50256A01100020 | TERRER (ZARAGOZA) | 11/20 | 0.383 | no_monte (0% monte) | LABOR -TIERRA ARABLE | 0 | 41.34491,-1.75759 | - |
-| 50256A01100022 | TERRER (ZARAGOZA) | 11/22 | 0.796 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.34484,-1.75692 | - |
-| 50256A01100067 | TERRER (ZARAGOZA) | 11/67 | 0.574 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.34064,-1.75882 | - |
-| 50256A01100028 | TERRER (ZARAGOZA) | 11/28 | 0.722 | no_monte (0% monte) | VIÑA SECANO | 0 | 41.34400,-1.75601 | - |
-| 50256A01100023 | TERRER (ZARAGOZA) | 11/23 | 0.303 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.34414,-1.75762 | - |
-| 50256A01100024 | TERRER (ZARAGOZA) | 11/24 | 0.144 | no_monte (0% monte) | VIÑA SECANO | 0 | 41.34383,-1.75813 | - |
-| 50256A01100064 | TERRER (ZARAGOZA) | 11/64 | 0.074 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.34061,-1.75622 | - |
-| 50096A00100254 | EMBID DE ARIZA (ZARAGOZA) | 1/254 | 0.535 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.37915,-2.00756 | - |
-| 50096A01100461 | EMBID DE ARIZA (ZARAGOZA) | 11/461 | 0.315 | dudoso (0% monte) | PASTOS | 0 | 41.35964,-1.97925 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.9e967a8b-ba61-47ee-9e20-f0c5ee77170d","geometry":{"type":"Polyg |
-| 50096A01300011 | EMBID DE ARIZA (ZARAGOZA) | 13/11 | 0.212 | monte (100% monte) | MATORRAL | 0 | 41.36857,-1.99940 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.e5ed1371-02d9-42ab-98fc-286450e1c108","geometry":{"type":"Polyg |
-| 50096A01300132 | EMBID DE ARIZA (ZARAGOZA) | 13/132 | 0.265 | dudoso (0% monte) | PASTOS | 0 | 41.36809,-1.99914 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.efcdc557-e078-428c-8e2e-308874f10cea","geometry":{"type":"Polyg |
-| 50096A01100455 | EMBID DE ARIZA (ZARAGOZA) | 11/455 | 0.535 | dudoso (0% monte) | PASTOS | 0 | 41.36016,-1.98352 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.4909118e-83eb-465a-b7ea-45bc4658b461","geometry":{"type":"Polyg |
-| 50096A00100252 | EMBID DE ARIZA (ZARAGOZA) | 1/252 | 0.52 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.37958,-2.00848 | - |
-| 50096A01300176 | EMBID DE ARIZA (ZARAGOZA) | 13/176 | 0.498 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.36490,-1.99515 | - |
-| 50096A00700141 | EMBID DE ARIZA (ZARAGOZA) | 7/141 | 0.323 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.36394,-1.93887 | - |
-| 50096A00100013 | EMBID DE ARIZA (ZARAGOZA) | 1/13 | 0.511 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.38743,-2.00814 | - |
-| 50096A00100020 | EMBID DE ARIZA (ZARAGOZA) | 1/20 | 0.637 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.38820,-2.00576 | - |
-| 50096A00800119 | EMBID DE ARIZA (ZARAGOZA) | 8/119 | 0.188 | monte (100% monte) | MATORRAL | 0 | 41.36416,-1.94188 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.3040f90e-b965-4714-a3e6-a39ff9b91a11","geometry":{"type":"Polyg |
-| 50096A01300133 | EMBID DE ARIZA (ZARAGOZA) | 13/133 | 0.646 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.36699,-1.99946 | - |
-| 50096A00100019 | EMBID DE ARIZA (ZARAGOZA) | 1/19 | 0.791 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.38788,-2.00580 | - |
-| 50096A00100009 | EMBID DE ARIZA (ZARAGOZA) | 1/9 | 0.524 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.38708,-2.00947 | - |
-| 50096A00600248 | EMBID DE ARIZA (ZARAGOZA) | 6/248 | 0.397 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.36775,-1.93112 | - |
-| 50096A00800090 | EMBID DE ARIZA (ZARAGOZA) | 8/90 | 7.826 | monte (100% monte) | MATORRAL | 0 | 41.36671,-1.94451 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.51bd5b30-fec8-455b-af24-890803227155","geometry":{"type":"Polyg |
-| 50096A00100242 | EMBID DE ARIZA (ZARAGOZA) | 1/242 | 0.403 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.38329,-2.01011 | - |
-| 50096A00100100 | EMBID DE ARIZA (ZARAGOZA) | 1/100 | 0.349 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.38299,-2.00963 | - |
-| 50096A00100854 | EMBID DE ARIZA (ZARAGOZA) | 1/854 | 0.883 | dudoso (0% monte) | PASTOS | 0 | 41.37786,-2.00454 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.88daa4eb-592c-4bbe-833d-ddca2186d841","geometry":{"type":"Polyg |
-| 50096A01300013 | EMBID DE ARIZA (ZARAGOZA) | 13/13 | 0.278 | dudoso (0% monte) | PASTOS | 0 | 41.36921,-1.99938 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.8e465ff5-db23-4eeb-9fda-4b2270021c51","geometry":{"type":"Polyg |
-| 50096A01100442 | EMBID DE ARIZA (ZARAGOZA) | 11/442 | 0.981 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.35658,-1.98190 | - |
-| 50096A00800102 | EMBID DE ARIZA (ZARAGOZA) | 8/102 | 0.711 | monte (100% monte) | MATORRAL | 0 | 41.36347,-1.94627 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.08664663-4bc0-4d61-b352-ccfcd0321c99","geometry":{"type":"Polyg |
-| 50096A00900323 | EMBID DE ARIZA (ZARAGOZA) | 9/323 | 0.257 | no_monte (0% monte) | LABOR O LABRADÍO REGADÍO | 0 | 41.35476,-1.96453 | - |
-| 50096A00900322 | EMBID DE ARIZA (ZARAGOZA) | 9/322 | 0.259 | no_monte (0% monte) | FRUTALES SECANO | 0 | 41.35494,-1.96446 | - |
-| 50096A00600238 | EMBID DE ARIZA (ZARAGOZA) | 6/238 | 1.188 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.37011,-1.92928 | - |
-| 50096A00600251 | EMBID DE ARIZA (ZARAGOZA) | 6/251 | 0.587 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.36894,-1.93043 | - |
-| 50096A00600239 | EMBID DE ARIZA (ZARAGOZA) | 6/239 | 0.436 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.36982,-1.92864 | - |
-| 50096A01100346 | EMBID DE ARIZA (ZARAGOZA) | 11/346 | 124.086 | monte (85% monte) | MATORRAL | 0 | 41.36039,-1.98732 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.ae81ed47-5c7c-429c-b0b3-d1fa5380dd63","geometry":{"type":"Polyg |
-| 50096A01100385 | EMBID DE ARIZA (ZARAGOZA) | 11/385 | 0.16 | monte (100% monte) | MATORRAL | 0 | 41.36352,-1.99471 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.c02d04ed-4a9b-4e5a-afd1-1a3d717e49b2","geometry":{"type":"Polyg |
-| 50096A01100369 | EMBID DE ARIZA (ZARAGOZA) | 11/369 | 0.975 | no_monte (25% monte) | LABOR O LABRADÍO SECANO | 0 | 41.36013,-1.98994 | - |
-| 50096A01100454 | EMBID DE ARIZA (ZARAGOZA) | 11/454 | 0.634 | dudoso (0% monte) | PASTOS | 0 | 41.36029,-1.98495 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.3142ce65-d70d-48da-a830-53219b2851f7","geometry":{"type":"Polyg |
-| 50096A01100457 | EMBID DE ARIZA (ZARAGOZA) | 11/457 | 2.447 | monte (100% monte) | MATORRAL | 0 | 41.35924,-1.98193 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.2e22272e-81bc-4143-a93d-12028c2622ea","geometry":{"type":"Polyg |
-| 50096A01100432 | EMBID DE ARIZA (ZARAGOZA) | 11/432 | 0.68 | dudoso (0% monte) | PASTOS | 0 | 41.35461,-1.97745 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.f6080a9c-5112-4bf8-a33d-3b3b23168f3e","geometry":{"type":"Polyg |
-| 50096A01000005 | EMBID DE ARIZA (ZARAGOZA) | 10/5 | 8.427 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.35206,-1.97496 | - |
-| 50096A01000006 | EMBID DE ARIZA (ZARAGOZA) | 10/6 | 0.028 | no_monte (0% monte) | PASTOS | 2 | 41.35253,-1.97102 | - |
-| 50096A00900508 | EMBID DE ARIZA (ZARAGOZA) | 9/508 | 0.729 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.35269,-1.96970 | - |
-| 50096A00900507 | EMBID DE ARIZA (ZARAGOZA) | 9/507 | 3.88 | no_monte (0% monte) | LABOR O LABRADÍO REGADÍO | 0 | 41.35282,-1.96846 | - |
-| 50096A00900327 | EMBID DE ARIZA (ZARAGOZA) | 9/327 | 5.172 | no_monte (0% monte) | LABOR O LABRADÍO REGADÍO | 0 | 41.35495,-1.96776 | - |
-| 50096A00900326 | EMBID DE ARIZA (ZARAGOZA) | 9/326 | 1.307 | no_monte (0% monte) | LABOR O LABRADÍO REGADÍO | 0 | 41.35391,-1.96660 | - |
-| 50096A00900328 | EMBID DE ARIZA (ZARAGOZA) | 9/328 | 6.414 | no_monte (0% monte) | LABOR O LABRADÍO REGADÍO | 0 | 41.35386,-1.96519 | - |
-| 50096A00900460 | EMBID DE ARIZA (ZARAGOZA) | 9/460 | 1.515 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.35279,-1.96411 | - |
-| 50096A00800127 | EMBID DE ARIZA (ZARAGOZA) | 8/127 | 355.529 | monte (93% monte) | MATORRAL | 0 | 41.35274,-1.95250 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.4bfb1338-83b4-473f-ae3f-d43073fd75bb","geometry":{"type":"Polyg |
-| 50096A00700135 | EMBID DE ARIZA (ZARAGOZA) | 7/135 | 51.145 | monte (100% monte) | MATORRAL | 0 | 41.36598,-1.93688 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.5e8c5f9f-88a4-40d5-96e2-559dd0ed6c70","geometry":{"type":"Polyg |
-| 50096A00600244 | EMBID DE ARIZA (ZARAGOZA) | 6/244 | 2.629 | monte (100% monte) | MATORRAL | 0 | 41.36769,-1.93032 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.3c116677-1f31-4d13-b55b-75e6cee1cf93","geometry":{"type":"Polyg |
-| 50096A00600242 | EMBID DE ARIZA (ZARAGOZA) | 6/242 | 9.121 | monte (100% monte) | MATORRAL | 0 | 41.36867,-1.92808 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.e3e95c4d-17e4-415f-a005-ca5ddf3e303a","geometry":{"type":"Polyg |
-| 50096A00600229 | EMBID DE ARIZA (ZARAGOZA) | 6/229 | 10.878 | dudoso (0% monte) | PASTOS | 0 | 41.37232,-1.92594 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.4747cde6-8b98-4f20-9ed8-ceb41e87245b","geometry":{"type":"Polyg |
-| 50096A00700142 | EMBID DE ARIZA (ZARAGOZA) | 7/142 | 0.691 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.36554,-1.93738 | - |
-| 50096A00100260 | EMBID DE ARIZA (ZARAGOZA) | 1/260 | 0.265 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.37669,-2.00400 | - |
-| 50096A01100488 | EMBID DE ARIZA (ZARAGOZA) | 11/488 | 0.206 | monte (100% monte) | MATORRAL | 0 | 41.35726,-1.98291 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.4a034d8d-5e51-4153-b5c2-136232119f9c","geometry":{"type":"Polyg |
-| 50096A00800101 | EMBID DE ARIZA (ZARAGOZA) | 8/101 | 0.422 | monte (100% monte) | PINAR MADERABLE | 0 | 41.36247,-1.94608 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.7c61218f-e202-445f-a097-211e5c6c3b13","geometry":{"type":"Polyg |
-| 50096A00100238 | EMBID DE ARIZA (ZARAGOZA) | 1/238 | 0.262 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.38370,-2.01132 | - |
-| 50096A01300175 | EMBID DE ARIZA (ZARAGOZA) | 13/175 | 0.436 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.36796,-2.00016 | - |
-| 50096A01300131 | EMBID DE ARIZA (ZARAGOZA) | 13/131 | 0.522 | no_monte (0% monte) | LABOR O LABRADÍO SECANO | 0 | 41.36769,-1.99941 | - |
+(sin referencias catastrales en el texto; revisar el anuncio)
 
 ## BOE-B-2026-39861 · 2026-12-02 · Resolución de la Delegación del Gobierno en Andalucía por la que se convoca el levantamiento de actas previas a la ocupación de determinadas fincas afectadas por para la instalación fotovoltaica "PFV Volateo Solar", de 138,23 MW de potencia instalada, y su infraestructura de evacuación, ubicados en los términos municipales de Antequera, Campillos, Valle de Abdalajís y Álora, en la provincia de Málaga. (PFot-188).
 https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39861 · https://www.boe.es/boe/dias/2026/12/02/pdfs/BOE-B-2026-39861.pdf
-(sin referencias catastrales en el texto; revisar el anuncio)
-
-## BOE-B-2026-39588 · 2026-11-30 · Anuncio de la Delegación Especial de Economía y Hacienda de la Comunidad Valenciana-Valencia (Unidad de Patrimonio del Estado), en relación con el expediente de venta de un inmueble patrimonial de la Administración General del Estado.
-https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39588 · https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39588.pdf
-(sin referencias catastrales en el texto; revisar el anuncio)
-
-## BOE-B-2026-39589 · 2026-11-30 · Anuncio de la Delegación Especial de Economía y Hacienda de la Comunidad Valenciana-Valencia (Unidad de Patrimonio del Estado), en relación con el expediente de venta de un inmueble patrimonial de la Administración General del Estado.
-https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39589 · https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39589.pdf
-(sin referencias catastrales en el texto; revisar el anuncio)
-
-## BOE-B-2026-39590 · 2026-11-30 · Anuncio de la Delegación Especial de Economía y Hacienda de la Comunidad Valenciana-Valencia (Unidad de Patrimonio del Estado), en relación con el expediente de venta de un inmueble patrimonial de la Administración General del Estado.
-https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39590 · https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39590.pdf
-(sin referencias catastrales en el texto; revisar el anuncio)
-
-## BOE-B-2026-39591 · 2026-11-30 · Anuncio de la Delegación Especial de Economía y Hacienda en La Rioja, de inicio de expediente de investigación patrimonial de una finca rústica sita en el término municipal de Calahorra (La Rioja).
-https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39591 · https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39591.pdf
-(sin referencias catastrales en el texto; revisar el anuncio)
-
-## BOE-B-2026-39171 · 2026-11-27 · Anuncio de la Confederación Hidrográfica del Guadalquivir de inicio de procedimiento para el deslinde de los terrenos sitos en referencia catastral 41007A002001950000BW del t.m. de La Algaba (Sevilla).
-https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39171 · https://www.boe.es/boe/dias/2026/11/27/pdfs/BOE-B-2026-39171.pdf
-(sin referencias catastrales en el texto; revisar el anuncio)
-
-## BOE-B-2026-39183 · 2026-11-27 · Anuncio de los Servicios Territoriales del Departamento de Territorio, Vivienda y Transición Ecológica en Lleida, por el que se somete a información pública la solicitud de declaración de utilidad pública del proyecto del parque eólico denominado PE Conca de Barberà II, de 45 MW, sobre terreno en suelo no urbanizable, en los términos municipales de Ribera d'Ondara y Talavera, en la comarca de La Segarra (exp. FUE-2020-01813435).
-https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39183 · https://www.boe.es/boe/dias/2026/11/27/pdfs/BOE-B-2026-39183.pdf
-(sin referencias catastrales en el texto; revisar el anuncio)
-
-## BOE-B-2026-39048 · 2026-11-26 · Anuncio de la Confederación Hidrográfica del Guadalquivir sobre el inicio del procedimiento para el otorgamiento de concesión demanial de aprovechamiento de terrenos e instalaciones para camping, mediante régimen de concurrencia, sito en los tt.mm. de Albolote y Atarfe (Granada). Exp. SAP-2024-AYC-161.
-https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39048 · https://www.boe.es/boe/dias/2026/11/26/pdfs/BOE-B-2026-39048.pdf
 (sin referencias catastrales en el texto; revisar el anuncio)
