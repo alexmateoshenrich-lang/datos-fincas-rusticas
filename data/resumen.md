@@ -1,18 +1,22 @@
-# Datos recogidos el 2026-12-14 21:23 UTC
-Anuncios BOE con fincas: 6 · parcelas consultadas: 120
+# Datos recogidos el 2026-12-21 12:09 UTC
+Anuncios BOE con fincas: 4 · parcelas consultadas: 120
 Fuentes: API BOE (ultimos 14 dias) + Catastro (datos no protegidos) + WMS ocupacion del suelo.
 Estado de los servicios (errores = fallos de red/servidor durante esta ejecucion):
 - BOE-API: 0 errores · OK
 - BOE-texto: 0 errores · OK
 - BOE-pdf: 0 errores · OK
-- Catastro-DNPRC: 3 errores · ejemplo: https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCallejero.asmx/Consulta_DNPRC {'Provincia': '', 'Municipio': '', 'RC': '25178A00300180'} -> ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))
-- Catastro-coord: 5 errores · ejemplo: http://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCoordenadas.asmx/Consulta_RCCOOR {'SRS': 'EPSG:4326', 'RC': '25178A00300180'} -> HTTP 500
+- Catastro-DNPRC: 0 errores · OK
+- Catastro-coord: 5 errores · ejemplo: https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCoordenadas.asmx/Consulta_RCCOOR {'SRS': 'EPSG:4326', 'RC': '25178A00300180'} -> HTTP 500
 - Catastro-INSPIRE: 0 errores · OK
 - WMS-capacidades: 0 errores · OK
 - WMS-info: 0 errores · OK
 
 Importante: 'clase_catastro' sale del cultivo catastral por superficie (monte si >=60% monte/arbolado/matorral).
 La ocupacion del suelo (WMS) es una segunda fuente: compararla con el cultivo catastral para el semaforo.
+
+## BOE-B-2026-41219 · 2026-12-16 · Anuncio de la Dirección General del Catastro para general conocimiento de los valores de referencia de los bienes inmuebles rústicos sin construcciones para el ejercicio 2027.
+https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41219 · https://www.boe.es/boe/dias/2026/12/16/pdfs/BOE-B-2026-41219.pdf
+(sin referencias catastrales en el texto; revisar el anuncio)
 
 ## BOE-B-2026-40905 · 2026-12-14 · Anuncio de los Servicios Territoriales del Departamento de Territorio, Vivienda y Transición Ecológica en Lleida, por el que se somete a información pública la solicitud de declaración de utilidad pública del proyecto del parque eólico denominado PE Conca de Barberà III, de 45 MW, sobre terreno en suelo no urbanizable, en los términos municipales de Montoliu de Segarra y Talavera, en la comarca de La Segarra, y Llorac, en la comarca de La Conca de Barberà (exp. FUE-2020-01814439).
 https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40905 · https://www.boe.es/boe/dias/2026/12/14/pdfs/BOE-B-2026-40905.pdf
@@ -149,16 +153,4 @@ https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40564 · https://www.boe.es/
 
 ## BOE-B-2026-40599 · 2026-12-11 · Resolución de 3 de noviembre de 2026, de la Dirección General de Transición Energética y Economía Circular por la que se convoca para el levantamiento de Actas Previas a la Ocupación de las fincas afectadas por el proyecto de una aéreo-subterránea de 66kV de doble circuito entre la línea Tres Cantos-Venteros- El Águila de 66kV y la subestación ST Fuente Hito (ISE274), en los términos municipales de San Sebastián de los Reyes y Alcobendas. EXE 07/26.
 https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40599 · https://www.boe.es/boe/dias/2026/12/11/pdfs/BOE-B-2026-40599.pdf
-(sin referencias catastrales en el texto; revisar el anuncio)
-
-## BOE-B-2026-39968 · 2026-12-03 · Anuncio de la Confederación Hidrográfica del Guadalquivir por el que se somete a información pública la solicitud de aprovechamiento de pastos en el Dominio Público Hidráulico del Embalse de Siles, en ambas márgenes (parte de la parcela 23082A005006300000ZS), término municipal de Siles (Jaén). Referencia: 23094-1859-2026-04.
-https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39968 · https://www.boe.es/boe/dias/2026/12/03/pdfs/BOE-B-2026-39968.pdf
-(sin referencias catastrales en el texto; revisar el anuncio)
-
-## BOE-B-2026-39859 · 2026-12-02 · Resolución de la Delegación del Gobierno en Aragón por la que se convoca el levantamiento de actas previas a la ocupación de las fincas afectadas por el proyecto PEol-253, que comprende la línea eléctrica a 400kV para la evacuación de la instalación eólica Cabezuelas, en los términos municipales de Bordalba, Embid de Ariza, Bubierca, Castejón de las Armas, Ateca y Terrer en la provincia de Zaragoza.
-https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39859 · https://www.boe.es/boe/dias/2026/12/02/pdfs/BOE-B-2026-39859.pdf
-(sin referencias catastrales en el texto; revisar el anuncio)
-
-## BOE-B-2026-39861 · 2026-12-02 · Resolución de la Delegación del Gobierno en Andalucía por la que se convoca el levantamiento de actas previas a la ocupación de determinadas fincas afectadas por para la instalación fotovoltaica "PFV Volateo Solar", de 138,23 MW de potencia instalada, y su infraestructura de evacuación, ubicados en los términos municipales de Antequera, Campillos, Valle de Abdalajís y Álora, en la provincia de Málaga. (PFot-188).
-https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39861 · https://www.boe.es/boe/dias/2026/12/02/pdfs/BOE-B-2026-39861.pdf
 (sin referencias catastrales en el texto; revisar el anuncio)

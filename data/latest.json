@@ -1,23 +1,17 @@
 {
- "generado": "2026-12-14 21:23 UTC",
+ "generado": "2026-12-21 12:09 UTC",
  "dias": 14,
  "stats": {
   "boe_sumarios_leidos": 12,
-  "rc_omitidos_por_limite": 491,
+  "rc_omitidos_por_limite": 175,
   "rc_consultadas": 120,
-  "errores_Catastro-DNPRC": 3,
   "errores_Catastro-coord": 5,
   "coord_desde_geometria": 120,
   "omitido_Catastro-coord": 115
  },
  "errores": {
-  "Catastro-DNPRC": [
-   "https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCallejero.asmx/Consulta_DNPRC {'Provincia': '', 'Municipio': '', 'RC': '25178A00300180'} -> ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))",
-   "https://ovc.catastro.hacienda.gob.es/ovcservweb/OVCSWLocalizacionRC/OVCCallejero.asmx/Consulta_DNPRC {'Provincia': '', 'Municipio': '', 'RC': '25178A00300180'} -> ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'ovc.catastro.hacienda.gob.es\\', port=443): Max retries exceeded with url: /ovcservweb/OVCSWLocalizacionRC/OVCCallejero.asmx/Consulta_DNPRC?Pro",
-   "https://ovc.catastro.minhap.es/ovcservweb/OVCSWLocalizacionRC/OVCCallejero.asmx/Consulta_DNPRC {'Provincia': '', 'Municipio': '', 'RC': '25178A00300180'} -> ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'ovc.catastro.minhap.es\\', port=443): Max retries exceeded with url: /ovcservweb/OVCSWLocalizacionRC/OVCCallejero.asmx/Consulta_DNPRC?Provincia"
-  ],
   "Catastro-coord": [
-   "http://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCoordenadas.asmx/Consulta_RCCOOR {'SRS': 'EPSG:4326', 'RC': '25178A00300180'} -> HTTP 500",
+   "https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCoordenadas.asmx/Consulta_RCCOOR {'SRS': 'EPSG:4326', 'RC': '25178A00300180'} -> HTTP 500",
    "https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCoordenadas.asmx/Consulta_RCCOOR {'SRS': 'EPSG:4326', 'RC': '25178A00300181'} -> HTTP 500",
    "https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCoordenadas.asmx/Consulta_RCCOOR {'SRS': 'EPSG:4326', 'RC': '25178A00300194'} -> HTTP 500",
    "https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCoordenadas.asmx/Consulta_RCCOOR {'SRS': 'EPSG:4326', 'RC': '25178A00300195'} -> HTTP 500",
@@ -25,6 +19,16 @@
   ]
  },
  "anuncios": [
+  {
+   "id": "BOE-B-2026-41219",
+   "fecha": "2026-12-16",
+   "titulo": "Anuncio de la Dirección General del Catastro para general conocimiento de los valores de referencia de los bienes inmuebles rústicos sin construcciones para el ejercicio 2027.",
+   "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41219",
+   "url_pdf": "https://www.boe.es/boe/dias/2026/12/16/pdfs/BOE-B-2026-41219.pdf",
+   "texto_via": "html",
+   "texto_inicio": "BOE-B-2026-41219 Anuncio de la Dirección General del Catastro para general conocimiento de los valores de referencia de los bienes inmuebles rústicos sin construcciones para el ejercicio 2027. Agencia Estatal Boletín Oficial del Estado Ir a contenido Consultar el diario oficial BOE Idioma actual: Castellano / es Puede seleccionar otro idioma: es / Castellano ca / Català gl / Galego eu / Euskara va / Valencià en / English fr / Français Buscar Mi BOE Desconectado. Pulse para acceder al servicio 'Mi BOE' Menú Menú Diarios Oficiales BOE BORME Otros diarios oficiales Información Jurídica Todo el Derecho Biblioteca Jurídica Digital Otros servicios Notificaciones Edictos judiciales Portal de subast",
+   "rcs": []
+  },
   {
    "id": "BOE-B-2026-40905",
    "fecha": "2026-12-14",
@@ -5942,36 +5946,6 @@
    "url_pdf": "https://www.boe.es/boe/dias/2026/12/11/pdfs/BOE-B-2026-40599.pdf",
    "texto_via": "html",
    "texto_inicio": "BOE-B-2026-40599 Resolución de 3 de noviembre de 2026, de la Dirección General de Transición Energética y Economía Circular por la que se convoca para el levantamiento de Actas Previas a la Ocupación de las fincas afectadas por el proyecto de una aéreo-subterránea de 66kV de doble circuito entre la línea Tres Cantos-Venteros- El Águila de 66kV y la subestación ST Fuente Hito (ISE274), en los términos municipales de San Sebastián de los Reyes y Alcobendas. EXE 07/26. Agencia Estatal Boletín Oficial del Estado Ir a contenido Consultar el diario oficial BOE Idioma actual: Castellano / es Puede seleccionar otro idioma: es / Castellano ca / Català gl / Galego eu / Euskara va / Valencià en / Engli",
-   "rcs": []
-  },
-  {
-   "id": "BOE-B-2026-39968",
-   "fecha": "2026-12-03",
-   "titulo": "Anuncio de la Confederación Hidrográfica del Guadalquivir por el que se somete a información pública la solicitud de aprovechamiento de pastos en el Dominio Público Hidráulico del Embalse de Siles, en ambas márgenes (parte de la parcela 23082A005006300000ZS), término municipal de Siles (Jaén). Referencia: 23094-1859-2026-04.",
-   "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39968",
-   "url_pdf": "https://www.boe.es/boe/dias/2026/12/03/pdfs/BOE-B-2026-39968.pdf",
-   "texto_via": "html",
-   "texto_inicio": "BOE-B-2026-39968 Anuncio de la Confederación Hidrográfica del Guadalquivir por el que se somete a información pública la solicitud de aprovechamiento de pastos en el Dominio Público Hidráulico del Embalse de Siles, en ambas márgenes (parte de la parcela 23082A005006300000ZS), término municipal de Siles (Jaén). Referencia: 23094-1859-2026-04. Agencia Estatal Boletín Oficial del Estado Ir a contenido Consultar el diario oficial BOE Idioma actual: Castellano / es Puede seleccionar otro idioma: es / Castellano ca / Català gl / Galego eu / Euskara va / Valencià en / English fr / Français Buscar Mi BOE Desconectado. Pulse para acceder al servicio 'Mi BOE' Menú Menú Diarios Oficiales BOE BORME Otro",
-   "rcs": []
-  },
-  {
-   "id": "BOE-B-2026-39859",
-   "fecha": "2026-12-02",
-   "titulo": "Resolución de la Delegación del Gobierno en Aragón por la que se convoca el levantamiento de actas previas a la ocupación de las fincas afectadas por el proyecto PEol-253, que comprende la línea eléctrica a 400kV para la evacuación de la instalación eólica Cabezuelas, en los términos municipales de Bordalba, Embid de Ariza, Bubierca, Castejón de las Armas, Ateca y Terrer en la provincia de Zaragoza.",
-   "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39859",
-   "url_pdf": "https://www.boe.es/boe/dias/2026/12/02/pdfs/BOE-B-2026-39859.pdf",
-   "texto_via": "html",
-   "texto_inicio": "BOE-B-2026-39859 Resolución de la Delegación del Gobierno en Aragón por la que se convoca el levantamiento de actas previas a la ocupación de las fincas afectadas por el proyecto PEol-253, que comprende la línea eléctrica a 400kV para la evacuación de la instalación eólica Cabezuelas, en los términos municipales de Bordalba, Embid de Ariza, Bubierca, Castejón de las Armas, Ateca y Terrer en la provincia de Zaragoza. Agencia Estatal Boletín Oficial del Estado Ir a contenido Consultar el diario oficial BOE Idioma actual: Castellano / es Puede seleccionar otro idioma: es / Castellano ca / Català gl / Galego eu / Euskara va / Valencià en / English fr / Français Buscar Mi BOE Desconectado. Pulse ",
-   "rcs": []
-  },
-  {
-   "id": "BOE-B-2026-39861",
-   "fecha": "2026-12-02",
-   "titulo": "Resolución de la Delegación del Gobierno en Andalucía por la que se convoca el levantamiento de actas previas a la ocupación de determinadas fincas afectadas por para la instalación fotovoltaica \"PFV Volateo Solar\", de 138,23 MW de potencia instalada, y su infraestructura de evacuación, ubicados en los términos municipales de Antequera, Campillos, Valle de Abdalajís y Álora, en la provincia de Málaga. (PFot-188).",
-   "url_html": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39861",
-   "url_pdf": "https://www.boe.es/boe/dias/2026/12/02/pdfs/BOE-B-2026-39861.pdf",
-   "texto_via": "html",
-   "texto_inicio": "BOE-B-2026-39861 Resolución de la Delegación del Gobierno en Andalucía por la que se convoca el levantamiento de actas previas a la ocupación de determinadas fincas afectadas por para la instalación fotovoltaica \"PFV Volateo Solar\", de 138,23 MW de potencia instalada, y su infraestructura de evacuación, ubicados en los términos municipales de Antequera, Campillos, Valle de Abdalajís y Álora, en la provincia de Málaga. (PFot-188). Agencia Estatal Boletín Oficial del Estado Ir a contenido Consultar el diario oficial BOE Idioma actual: Castellano / es Puede seleccionar otro idioma: es / Castellano ca / Català gl / Galego eu / Euskara va / Valencià en / English fr / Français Buscar Mi BOE Descon",
    "rcs": []
   }
  ]
