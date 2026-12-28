@@ -1,25 +1,45 @@
-# Datos recogidos el 2026-12-21 12:09 UTC
-Anuncios BOE con fincas: 4 · parcelas consultadas: 120
+# Datos recogidos el 2026-12-28 13:33 UTC
+Anuncios BOE con fincas: 6 · parcelas consultadas: 120
 Fuentes: API BOE (ultimos 14 dias) + Catastro (datos no protegidos) + WMS ocupacion del suelo.
 Estado de los servicios (errores = fallos de red/servidor durante esta ejecucion):
 - BOE-API: 0 errores · OK
 - BOE-texto: 0 errores · OK
 - BOE-pdf: 0 errores · OK
 - Catastro-DNPRC: 0 errores · OK
-- Catastro-coord: 5 errores · ejemplo: https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCoordenadas.asmx/Consulta_RCCOOR {'SRS': 'EPSG:4326', 'RC': '25178A00300180'} -> HTTP 500
-- Catastro-INSPIRE: 0 errores · OK
+- Catastro-coord: 5 errores · ejemplo: https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCoordenadas.asmx/Consulta_RCCOOR {'SRS': 'EPSG:4326', 'RC': '28134A00500105'} -> HTTP 500
+- Catastro-INSPIRE: 4 errores · ejemplo: 15059A01700604: sin geometria. Inicio: <?xml version='1.0' encoding="ISO-8859-1" standalone="no"?>
+<ExceptionReport xmlns="http://www.opengis.net/ows/1.1" version="2.0.0">
+<Exception exceptionCode="OperationProcessingFailed">
+<Exception
 - WMS-capacidades: 0 errores · OK
 - WMS-info: 0 errores · OK
 
 Importante: 'clase_catastro' sale del cultivo catastral por superficie (monte si >=60% monte/arbolado/matorral).
 La ocupacion del suelo (WMS) es una segunda fuente: compararla con el cultivo catastral para el semaforo.
 
-## BOE-B-2026-41219 · 2026-12-16 · Anuncio de la Dirección General del Catastro para general conocimiento de los valores de referencia de los bienes inmuebles rústicos sin construcciones para el ejercicio 2027.
-https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41219 · https://www.boe.es/boe/dias/2026/12/16/pdfs/BOE-B-2026-41219.pdf
-(sin referencias catastrales en el texto; revisar el anuncio)
+## BOE-B-2026-42771 · 2026-12-28 · Resolución de la Dirección General de Transición Energética y Economía Circular por la que se convoca para el levantamiento de Actas Previas a la Ocupación de las fincas afectadas por el proyecto para la instalación de la planta fotovoltaica Cobesol y su infraestructura de evacuación situada en el Polígono 10 del término municipal de Cobeña y para la instalación de una línea subterránea de 20 kV y de un centro de seccionamiento, ubicado en el Polígono 5, Parcela 105 del término municipal de San Sebastián de los Reyes. EXE 05/26.
+https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42771 · https://www.boe.es/boe/dias/2026/12/28/pdfs/BOE-B-2026-42771.pdf
+| RC | municipio (prov) | pol/parc | ha | monte segun Catastro | cultivo dominante | construcciones | lat,lon | ocupacion suelo |
+|---|---|---|---|---|---|---|---|---|
+| 28134A005001050000XO | SAN SEBASTIAN DE LOS REYES (MADRID) | 5/105 | 0.822 | no_monte (0% monte) | LABOR O LABRADÍO REGADÍO | 0 | 40.57896,-3.54477 | - |
 
-## BOE-B-2026-40905 · 2026-12-14 · Anuncio de los Servicios Territoriales del Departamento de Territorio, Vivienda y Transición Ecológica en Lleida, por el que se somete a información pública la solicitud de declaración de utilidad pública del proyecto del parque eólico denominado PE Conca de Barberà III, de 45 MW, sobre terreno en suelo no urbanizable, en los términos municipales de Montoliu de Segarra y Talavera, en la comarca de La Segarra, y Llorac, en la comarca de La Conca de Barberà (exp. FUE-2020-01814439).
-https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40905 · https://www.boe.es/boe/dias/2026/12/14/pdfs/BOE-B-2026-40905.pdf
+## BOE-B-2026-42309 · 2026-12-24 · Anuncio de la Delegación Especial de Economía y Hacienda en Galicia-A Coruña, de inicio de un procedimiento de investigación sobre la posible propiedad patrimonial de la Administración General del Estado de dos inmuebles situados en el municipio de Oleiros.
+https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42309 · https://www.boe.es/boe/dias/2026/12/24/pdfs/BOE-B-2026-42309.pdf
+| RC | municipio (prov) | pol/parc | ha | monte segun Catastro | cultivo dominante | construcciones | lat,lon | ocupacion suelo |
+|---|---|---|---|---|---|---|---|---|
+| 15059A017006040000TJ | - (-) | -/- | - | sin datos | - | 0 | - | - |
+| 15059A015002330000TD | - (-) | -/- | - | sin datos | - | 0 | - | - |
+
+## BOE-B-2026-42310 · 2026-12-24 · Anuncio de la Delegación Especial de Economía y Hacienda en Galicia-A Coruña, de inicio de un procedimiento de investigación sobre la posible propiedad patrimonial de la Administración General del Estado de tres inmuebles situados en el municipio de Oleiros.
+https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42310 · https://www.boe.es/boe/dias/2026/12/24/pdfs/BOE-B-2026-42310.pdf
+| RC | municipio (prov) | pol/parc | ha | monte segun Catastro | cultivo dominante | construcciones | lat,lon | ocupacion suelo |
+|---|---|---|---|---|---|---|---|---|
+| 15059A017001200000TK | OLEIROS (A CORUÑA) | 17/120 | 0.233 | no_monte (0% monte) | EUCALYPTUS | 0 | 43.34378,-8.32714 | - |
+| 15059A015004880000TD | - (-) | -/- | - | sin datos | - | 0 | - | - |
+| 15059A014001330000TJ | - (-) | -/- | - | sin datos | - | 0 | - | - |
+
+## BOE-B-2026-42362 · 2026-12-24 · Corrección de erratas de los Servicios Territoriales del Departamento de Territorio, Vivienda y Transición Ecológica en Lleida, del Anuncio por el que se somete a información pública la solicitud de declaración de utilidad pública del proyecto del parque eólico denominado PE Conca de Barberà III, de 45 MW, sobre terreno en suelo no urbanizable, en los términos municipales de Montoliu de Segarra y Talavera, en la comarca de la Segarra, y Llorac, en la comarca de la Conca de Barberà (exp. FUE-2020-01814439) (DOGC núm. 9814, de 14.12.2026).
+https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42362 · https://www.boe.es/boe/dias/2026/12/24/pdfs/BOE-B-2026-42362.pdf
 - Parcelas colindantes verificadas con cartografia: 57 parcelas, 94.86 ha: 25178A00300180, 25178A00300181, 25178A00300194, 25178A00300195, 25178A00300196, 25178A00300197, 25178A00300198, 25178A00300199, 25178A00300201, 25178A00300202, 25178A00300203, 25178A00300207, 25178A00300208, 25178A00300209, 25178A00300210, 25178A00300213, 25178A00300214, 25178A00300215, 25178A00300216, 25178A00300218, 25178A00300219, 25178A00300220, 25178A00300221, 25178A00300222, 25178A00300223, 25178A00300224, 25178A00300225, 25178A00300226, 25178A00300227, 25178A00300228, 25178A00300230, 25178A00300231, 25178A00300232, 25178A00300235, 25178A00300236, 25178A00300237, 25178A00300238, 25178A00300239, 25178A00300240, 25178A00300242, 25178A00300243, 25178A00300244, 25178A00300246, 25178A00300247, 25178A00300248, 25178A00300249, 25178A00300260, 25178A00300261, 25178A00300262, 25178A00300337, 25178A00309015, 25178A00309016, 25178A00309017, 25178A00309018, 25178A00309019, 25178A00309020, 25178A00309022
 - Parcelas colindantes verificadas con cartografia: 14 parcelas, 23.06 ha: 25269A00100111, 25269A00100112, 25269A00100159, 25269A00100160, 25269A00100161, 25269A00100164, 25269A00100165, 25269A00100166, 25269A00100167, 25269A00100168, 25269A00100169, 25269A00100170, 25269A00109011, 25269A00109015
 - Parcelas colindantes verificadas con cartografia: 3 parcelas, 14.1 ha: 25269A00200008, 25269A00200010, 25269A00200011
@@ -140,17 +160,11 @@ https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40905 · https://www.boe.es/
 | 25269A00200073 | TALAVERA (LLEIDA) | 2/73 | 0.015 | no_monte (7% monte) | LABOR O LABRADÍO SECANO | 1 | 41.57534,1.33105 | - |
 | 25269A00200074 | TALAVERA (LLEIDA) | 2/74 | 5.764 | no_monte (7% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57457,1.32857 | - |
 | 25269A00200083 | TALAVERA (LLEIDA) | 2/83 | 2.232 | no_monte (15% monte) | LABOR -TIERRA ARABLE | 0 | 41.57598,1.32332 | - |
-| 25269A00200084 | TALAVERA (LLEIDA) | 2/84 | 2.675 | no_monte (27% monte) | LABOR -TIERRA ARABLE | 0 | 41.57578,1.32161 | - |
-| 25269A00200085 | TALAVERA (LLEIDA) | 2/85 | 0.321 | no_monte (31% monte) | LABOR O LABRADÍO SECANO | 0 | 41.57679,1.32287 | - |
-| 25269A00200088 | TALAVERA (LLEIDA) | 2/88 | 0.097 | monte (100% monte) | MONTE BAJO | 0 | 41.57629,1.32486 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.aa13af59-a3ea-4b80-93c2-b4c28f107951","geometry":{"type":"Polyg |
-| 25269A00200089 | TALAVERA (LLEIDA) | 2/89 | 0.454 | monte (100% monte) | MONTE BAJO | 0 | 41.57656,1.32736 | Ocupacion suelo IGN (CORINE/SIOSE) [LC.LandCoverSurfaces]: {"type":"FeatureCollection","features":[{"type":"Feature","id":"siose_ar2017.e5f667fe-f93d-40c8-a40b-e977f44541e1","geometry":{"type":"Polyg |
-| 25269A00200094 | TALAVERA (LLEIDA) | 2/94 | 3.842 | no_monte (2% monte) | LABOR O LABRADÍO SECANO | 0 | 41.58129,1.32407 | - |
-| 25269A00200095 | TALAVERA (LLEIDA) | 2/95 | 12.074 | no_monte (5% monte) | LABOR O LABRADÍO SECANO | 0 | 41.58080,1.32605 | - |
 
-## BOE-B-2026-40564 · 2026-12-11 · Corrección de errores de la Resolución de la Delegación del Gobierno en Aragón por la que se convoca el levantamiento de actas previas a la ocupación de las fincas afectadas por el proyecto PEol-253, que comprende la línea eléctrica a 400kV para la evacuación de la instalación eólica Cabezuelas, en los términos municipales de Bordalba, Embid de Ariza, Bubierca, Castejón de las Armas, Ateca y Terrer en la provincia de Zaragoza.
-https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40564 · https://www.boe.es/boe/dias/2026/12/11/pdfs/BOE-B-2026-40564.pdf
+## BOE-B-2026-42366 · 2026-12-24 · Resolución de la Dirección General de Transición Energética y Economía Circular por la que se convoca para el levantamiento de Actas Previas a la Ocupación de las fincas afectadas por el proyecto para la ampliación de la subestación ST Arroyo de la Vega 220kV, ubicada en Camino Juncal, s/n, en el término municipal de Alcobendas. EXE 10/26.
+https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42366 · https://www.boe.es/boe/dias/2026/12/24/pdfs/BOE-B-2026-42366.pdf
 (sin referencias catastrales en el texto; revisar el anuncio)
 
-## BOE-B-2026-40599 · 2026-12-11 · Resolución de 3 de noviembre de 2026, de la Dirección General de Transición Energética y Economía Circular por la que se convoca para el levantamiento de Actas Previas a la Ocupación de las fincas afectadas por el proyecto de una aéreo-subterránea de 66kV de doble circuito entre la línea Tres Cantos-Venteros- El Águila de 66kV y la subestación ST Fuente Hito (ISE274), en los términos municipales de San Sebastián de los Reyes y Alcobendas. EXE 07/26.
-https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-40599 · https://www.boe.es/boe/dias/2026/12/11/pdfs/BOE-B-2026-40599.pdf
+## BOE-B-2026-41219 · 2026-12-16 · Anuncio de la Dirección General del Catastro para general conocimiento de los valores de referencia de los bienes inmuebles rústicos sin construcciones para el ejercicio 2027.
+https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41219 · https://www.boe.es/boe/dias/2026/12/16/pdfs/BOE-B-2026-41219.pdf
 (sin referencias catastrales en el texto; revisar el anuncio)
